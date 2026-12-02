@@ -2,7 +2,13 @@
 
 # Nutri-flow
 
-From a meal photo to food segmentation, nutrition estimates, and dietary feedback—through an asynchronous, multi-service application.
+A meal photo goes in. Nutri-flow outlines each food and estimates its weight by scaling a typical portion for that food class using the mask and bounding-box areas. Per-100 g nutrition values turn those estimated weights into calories and macronutrients. [Portion and nutrition calculations](nutri-ai-mcp/app/inference/__init__.py#L467-L531)
+
+![Two archived Nutri-flow screenshots. The web result outlines regions on a plate, and the Flutter client previews a different meal before submission.](docs/readme/meal-analysis.webp)
+
+These captures come from the project's thesis. The left panel crops the web result to show the original mask outlines. The right panel shows a separate mobile upload. [Full web capture](https://github.com/kianbqh/sunnxz.dev/blob/1cc4f7a9fed59b902aef61691e933ba632eae36b/public/images/nutriflow-segmentation.webp) · [Mobile capture](https://github.com/kianbqh/sunnxz.dev/blob/1cc4f7a9fed59b902aef61691e933ba632eae36b/public/images/nutriflow-mobile.webp) · [Image credits and source](https://github.com/kianbqh/sunnxz.dev/blob/1cc4f7a9fed59b902aef61691e933ba632eae36b/ASSET_SOURCES.md)
+
+In a separate archived test, the model labeled part of a dinner as candy, adding 115.5 kcal to its estimate for a food that was absent. The report traces how that label reached the dietary advice and records the follow-up change. [Read the test report (Chinese)](docs/软件工程文档包/20_公网用户视角验收测试报告.md)
 
 Nutri-flow is a graduation project that brings computer vision and an agent workflow into a working application structure. Vue and Flutter clients submit images; a Spring Boot API dispatches analysis through RabbitMQ; a LangGraph worker calls a segmentation service, retrieves context, and returns a report for the client to display and keep in its history.
 
